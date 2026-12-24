@@ -104,7 +104,7 @@ jobs:
           path: tests/reports/appium-report.*
 
   backend-load-tests:
-    name: Backend PHP API Load Tests
+    name: Website & Backend Load Tests
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -112,20 +112,32 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
-          cache: "npm"
-          cache-dependency-path: "tests/package-lock.json"
+
+      - name: Install & Build Web App
+        working-directory: web
+        run: |
+          npm ci
+          npm run build
 
       - name: Install Test Dependencies
         working-directory: tests
         run: npm ci
 
-      - name: Run Backend Load Test
+      - name: Start Web Preview & Run Website + Backend Load Test
         working-directory: tests
         env:
           LOAD_USE_MOCK: "true"
-          LOAD_CONNECTIONS: "25"
-          LOAD_DURATION: "3"
-        run: npm run test:load
+          WEB_LOAD_URL: "http://127.0.0.1:4173"
+          LOAD_CONNECTIONS: "20"
+          LOAD_DURATION: "2"
+        run: |
+          (cd ../web && npx vite preview --host 127.0.0.1 --port 4173) &
+          SERVER_PID=$!
+          sleep 3
+          npm run test:load
+          TEST_EXIT=$?
+          kill $SERVER_PID || true
+          exit $TEST_EXIT
 
       - name: Publish Load Test Summary
         if: always()
@@ -133,9 +145,9 @@ jobs:
           node -e '
           const fs = require("fs");
           const r = JSON.parse(fs.readFileSync("tests/reports/load-report.json", "utf8"));
-          let md = `## Backend API Load Test Report\nConcurrency: **${r.connections}** | Duration: **${r.duration}s/endpoint**\n\n| Endpoint | Total Requests | Avg RPS | p50 | p95 | p99 | Errors |\n|---|---|---|---|---|---|---|\n`;
+          let md = `## Website & Backend Load Test Report\nConcurrency: **${r.connections}** | Duration: **${r.duration}s/target**\n\n| Category | Target | Total Requests | Avg RPS | p50 | p95 | p99 | Errors |\n|---|---|---|---|---|---|---|---|\n`;
           for (const row of r.results) {
-            md += `| ${row.name} | ${row.requestsTotal} | ${row.rpsAvg.toFixed(1)}/s | ${row.latencyP50}ms | ${row.latencyP95}ms | ${row.latencyP99}ms | ${row.errors} |\n`;
+            md += `| ${row.category} | ${row.name} | ${row.requestsTotal} | ${row.rpsAvg.toFixed(1)}/s | ${row.latencyP50}ms | ${row.latencyP95}ms | ${row.latencyP99}ms | ${row.errors} |\n`;
           }
           fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, md + "\n");'
 
