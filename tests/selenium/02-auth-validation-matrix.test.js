@@ -1,5 +1,5 @@
 const { expect } = require('chai');
-const { By, createDriver, openApp, clickByText, getBodyText } = require('./helpers/driver');
+const { By, createDriver, openApp, setReactInput, clickByText, getBodyText } = require('./helpers/driver');
 
 const BREEDS = [
   'Labrador Retriever',
@@ -28,7 +28,7 @@ describe('Selenium Suite 02 — Login, SignUp & Forgot Password Validation Matri
   });
 
   describe('Login Page UI & Validation', function () {
-    beforeEach(async function () {
+    before(async function () {
       await openApp(driver);
       await clickByText(driver, 'button', 'Log In');
     });
@@ -74,8 +74,7 @@ describe('Selenium Suite 02 — Login, SignUp & Forgot Password Validation Matri
     invalidEmails.forEach((badEmail, idx) => {
       it(`WEB-LOGIN-EMAIL-${idx + 1}: rejects non-@gmail.com email "${badEmail}"`, async function () {
         const emailInput = await driver.findElement(By.css('input[type="email"]'));
-        await emailInput.clear();
-        await emailInput.sendKeys(badEmail === 'empty' ? '' : badEmail);
+        await setReactInput(driver, emailInput, badEmail === 'empty' ? '' : badEmail);
         await clickByText(driver, 'button', 'Login');
         const text = await getBodyText(driver);
         expect(text).to.include('Email must end with @gmail.com');
@@ -87,10 +86,8 @@ describe('Selenium Suite 02 — Login, SignUp & Forgot Password Validation Matri
       it(`WEB-LOGIN-PWD-${idx + 1}: rejects short password (${pwd.length} chars)`, async function () {
         const emailInput = await driver.findElement(By.css('input[type="email"]'));
         const passInput = await driver.findElement(By.css('input[placeholder="Enter your password"]'));
-        await emailInput.clear();
-        await emailInput.sendKeys('valid@gmail.com');
-        await passInput.clear();
-        await passInput.sendKeys(pwd);
+        await setReactInput(driver, emailInput, 'valid@gmail.com');
+        await setReactInput(driver, passInput, pwd);
         await clickByText(driver, 'button', 'Login');
         const text = await getBodyText(driver);
         expect(text).to.include('Password must be at least 8 characters');
@@ -104,6 +101,7 @@ describe('Selenium Suite 02 — Login, SignUp & Forgot Password Validation Matri
     });
 
     it('WEB-LOGIN-NAV-02: navigates to Forgot Password page', async function () {
+      await clickByText(driver, 'button', 'Log In');
       await clickByText(driver, 'button', 'Forgot Password?');
       const text = await getBodyText(driver);
       expect(text).to.include('Reset Password');
@@ -117,7 +115,7 @@ describe('Selenium Suite 02 — Login, SignUp & Forgot Password Validation Matri
   });
 
   describe('SignUp Page UI, Breed Matrix & Password Rules', function () {
-    beforeEach(async function () {
+    before(async function () {
       await openApp(driver);
       await clickByText(driver, 'button', 'Create Account');
     });
@@ -131,21 +129,21 @@ describe('Selenium Suite 02 — Login, SignUp & Forgot Password Validation Matri
     BREEDS.forEach((breed, idx) => {
       it(`WEB-SIGNUP-BREED-${idx + 1}: selecting "${breed}" updates live breed preview`, async function () {
         const select = await driver.findElement(By.css('select'));
-        await select.sendKeys(breed);
+        await setReactInput(driver, select, breed);
         const text = await getBodyText(driver);
         expect(text).to.include(breed);
       });
     });
 
     const passwordCases = [
-      { pwd: 'short', expectLen: false, expectUpper: false, expectSym: false },
-      { pwd: 'lowercase1', expectLen: true, expectUpper: false, expectSym: true },
-      { pwd: 'lowercaseonly', expectLen: true, expectUpper: false, expectSym: false },
-      { pwd: 'UPPERCASEONLY', expectLen: true, expectUpper: true, expectSym: false },
-      { pwd: 'ValidPass1!', expectLen: true, expectUpper: true, expectSym: true },
-      { pwd: 'Dogzy2026@', expectLen: true, expectUpper: true, expectSym: true },
-      { pwd: 'Ab1', expectLen: false, expectUpper: true, expectSym: true },
-      { pwd: 'NoNumberUpper', expectLen: true, expectUpper: true, expectSym: false },
+      { pwd: 'short' },
+      { pwd: 'lowercase1' },
+      { pwd: 'lowercaseonly' },
+      { pwd: 'UPPERCASEONLY' },
+      { pwd: 'ValidPass1!' },
+      { pwd: 'Dogzy2026@' },
+      { pwd: 'Ab1' },
+      { pwd: 'NoNumberUpper' },
     ];
 
     passwordCases.forEach((tc, idx) => {
@@ -154,10 +152,10 @@ describe('Selenium Suite 02 — Login, SignUp & Forgot Password Validation Matri
         const email = await driver.findElement(By.css('input[placeholder="Enter your email address"]'));
         const pwd = await driver.findElement(By.css('input[placeholder="Create a Password"]'));
         const mobile = await driver.findElement(By.css('input[placeholder="Enter your Mobile No"]'));
-        await fullName.sendKeys('Test User');
-        await email.sendKeys('testuser@gmail.com');
-        await pwd.sendKeys(tc.pwd);
-        await mobile.sendKeys('9876543210');
+        await setReactInput(driver, fullName, 'Test User');
+        await setReactInput(driver, email, 'testuser@gmail.com');
+        await setReactInput(driver, pwd, tc.pwd);
+        await setReactInput(driver, mobile, '9876543210');
         await clickByText(driver, 'button', 'Register');
         const text = await getBodyText(driver);
         expect(text).to.include('At least 8 characters');
@@ -168,7 +166,7 @@ describe('Selenium Suite 02 — Login, SignUp & Forgot Password Validation Matri
   });
 
   describe('Forgot Password Page Validation Matrix', function () {
-    beforeEach(async function () {
+    before(async function () {
       await openApp(driver);
       await clickByText(driver, 'button', 'Log In');
       await clickByText(driver, 'button', 'Forgot Password?');
@@ -186,8 +184,8 @@ describe('Selenium Suite 02 — Login, SignUp & Forgot Password Validation Matri
       it(`WEB-FORGOT-${idx + 1}: validates reset rules for "${tc.p1}" / "${tc.p2}"`, async function () {
         const newPwd = await driver.findElement(By.css('input[placeholder="Enter new password"]'));
         const confirmPwd = await driver.findElement(By.css('input[placeholder="Confirm password"]'));
-        await newPwd.sendKeys(tc.p1);
-        await confirmPwd.sendKeys(tc.p2);
+        await setReactInput(driver, newPwd, tc.p1);
+        await setReactInput(driver, confirmPwd, tc.p2);
         await clickByText(driver, 'button', 'Validate & Update');
         const text = await getBodyText(driver);
         expect(text).to.include(tc.msg);

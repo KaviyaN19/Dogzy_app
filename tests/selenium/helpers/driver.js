@@ -29,8 +29,27 @@ async function openApp(driver, session = null) {
     await driver.navigate().refresh();
     await driver.wait(until.elementLocated(By.css('#root > *')), 10000);
   } else {
-    await driver.executeScript('localStorage.removeItem("dogzy_web_session");');
+    const hadSession = await driver.executeScript(
+      'const had = Boolean(localStorage.getItem("dogzy_web_session")); localStorage.removeItem("dogzy_web_session"); return had;'
+    );
+    if (hadSession) {
+      await driver.navigate().refresh();
+      await driver.wait(until.elementLocated(By.css('#root > *')), 10000);
+    }
   }
+}
+
+async function setReactInput(driver, element, value) {
+  await driver.executeScript(
+    `const el = arguments[0];
+     const val = arguments[1];
+     const proto = el.tagName === 'SELECT' ? window.HTMLSelectElement.prototype : window.HTMLInputElement.prototype;
+     const setter = Object.getOwnPropertyDescriptor(proto, 'value').set;
+     setter.call(el, val);
+     el.dispatchEvent(new Event(el.tagName === 'SELECT' ? 'change' : 'input', { bubbles: true }));`,
+    element,
+    value
+  );
 }
 
 async function clickByText(driver, tag, text) {
@@ -51,6 +70,7 @@ module.exports = {
   until,
   createDriver,
   openApp,
+  setReactInput,
   clickByText,
   getBodyText,
 };

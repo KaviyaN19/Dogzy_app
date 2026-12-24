@@ -1,5 +1,5 @@
 const { expect } = require('chai');
-const { By, createDriver, openApp, clickByText, getBodyText } = require('./helpers/driver');
+const { By, createDriver, openApp, setReactInput, clickByText, getBodyText } = require('./helpers/driver');
 
 const TEST_SESSION = {
   email: 'kaviya@gmail.com',
@@ -33,12 +33,11 @@ const GROOMING_TOPICS = [
   'Paw Care',
 ];
 
-describe('Selenium Suite 03 — Dashboard, Breeds (60+ checks), Care, Scanner, Profile & Logout', function () {
+describe('Selenium Suite 03 — Dashboard, Breeds (72 checks), Care, Scanner, Profile & Logout', function () {
   let driver;
 
   before(async function () {
     driver = await createDriver();
-    await openApp(driver, TEST_SESSION);
   });
 
   after(async function () {
@@ -46,7 +45,7 @@ describe('Selenium Suite 03 — Dashboard, Breeds (60+ checks), Care, Scanner, P
   });
 
   describe('Home Dashboard & Pet Passport', function () {
-    beforeEach(async function () {
+    before(async function () {
       await openApp(driver, TEST_SESSION);
     });
 
@@ -74,20 +73,21 @@ describe('Selenium Suite 03 — Dashboard, Breeds (60+ checks), Care, Scanner, P
   });
 
   describe('Breeds Explorer & Detail Tabs Matrix (12 Breeds x 6 checks)', function () {
+    before(async function () {
+      await openApp(driver, TEST_SESSION);
+      await clickByText(driver, 'div', 'Explore Dog Breeds');
+    });
+
     ALL_BREEDS.forEach((breed) => {
       it(`WEB-BREED-SEARCH: filters and finds "${breed}"`, async function () {
-        await openApp(driver, TEST_SESSION);
-        await clickByText(driver, 'div', 'Explore Dog Breeds');
         const searchInput = await driver.findElement(By.css('input[placeholder="Search breeds..."]'));
-        await searchInput.clear();
-        await searchInput.sendKeys(breed);
+        await setReactInput(driver, searchInput, breed);
         const text = await getBodyText(driver);
         expect(text).to.include(breed);
+        await setReactInput(driver, searchInput, '');
       });
 
       it(`WEB-BREED-DETAIL: opens "${breed}" and renders Origin/Lifespan/Size`, async function () {
-        await openApp(driver, TEST_SESSION);
-        await clickByText(driver, 'div', 'Explore Dog Breeds');
         await clickByText(driver, 'span', breed);
         const text = await getBodyText(driver);
         expect(text).to.include('BREED GUIDE');
@@ -98,33 +98,42 @@ describe('Selenium Suite 03 — Dashboard, Breeds (60+ checks), Care, Scanner, P
 
       ['Overview', 'Vaccines', 'Diet', 'Grooming'].forEach((tab) => {
         it(`WEB-BREED-TAB: "${breed}" -> "${tab}" tab renders content`, async function () {
-          await openApp(driver, TEST_SESSION);
-          await clickByText(driver, 'div', 'Explore Dog Breeds');
-          await clickByText(driver, 'span', breed);
           await clickByText(driver, 'button', tab);
           const text = await getBodyText(driver);
           expect(text.length).to.be.greaterThan(40);
         });
       });
+
+      it(`WEB-BREED-BACK: returns from "${breed}" detail to Breeds list`, async function () {
+        const backBtn = await driver.findElement(By.css('button.glass-back-btn'));
+        await backBtn.click();
+        const text = await getBodyText(driver);
+        expect(text).to.include('Dog Breeds');
+      });
     });
   });
 
   describe('Grooming & Care Matrix (5 Topics x 4 checks)', function () {
+    before(async function () {
+      await openApp(driver, TEST_SESSION);
+      await clickByText(driver, 'button', 'Care');
+    });
+
     GROOMING_TOPICS.forEach((topic) => {
       it(`WEB-GROOMING-LIST: displays "${topic}" in Care tab`, async function () {
-        await openApp(driver, TEST_SESSION);
-        await clickByText(driver, 'button', 'Care');
         const text = await getBodyText(driver);
         expect(text).to.include(topic);
       });
 
-      ['Overview', 'Steps', 'Recommended Tools'].forEach((section) => {
+      ['Overview', 'Steps', 'Recommended Tools'].forEach((section, idx) => {
         it(`WEB-GROOMING-DETAIL: "${topic}" displays "${section}" section`, async function () {
-          await openApp(driver, TEST_SESSION);
-          await clickByText(driver, 'button', 'Care');
-          await clickByText(driver, 'div', topic);
+          if (idx === 0) await clickByText(driver, 'div', topic);
           const text = await getBodyText(driver);
           expect(text).to.include(section);
+          if (idx === 2) {
+            const backBtn = await driver.findElement(By.css('button[aria-label="Go back"]'));
+            await backBtn.click();
+          }
         });
       });
     });
@@ -144,8 +153,11 @@ describe('Selenium Suite 03 — Dashboard, Breeds (60+ checks), Care, Scanner, P
   });
 
   describe('AI Skin Scanner, Diet Plan, Records & Profile Logout', function () {
-    it('WEB-SCAN: renders AI Skin Scanner upload zone and 4 photo tips', async function () {
+    before(async function () {
       await openApp(driver, TEST_SESSION);
+    });
+
+    it('WEB-SCAN: renders AI Skin Scanner upload zone and 4 photo tips', async function () {
       await clickByText(driver, 'button', 'Scan');
       const text = await getBodyText(driver);
       expect(text).to.include('AI Skin Scanner');
@@ -157,7 +169,7 @@ describe('Selenium Suite 03 — Dashboard, Breeds (60+ checks), Care, Scanner, P
     });
 
     it('WEB-DIET: navigates to Diet Plan and displays selected breed badge', async function () {
-      await openApp(driver, TEST_SESSION);
+      await clickByText(driver, 'button', 'Home');
       await clickByText(driver, 'div', 'Diet Plan');
       const text = await getBodyText(driver);
       expect(text).to.include('Diet Plan');
@@ -165,14 +177,12 @@ describe('Selenium Suite 03 — Dashboard, Breeds (60+ checks), Care, Scanner, P
     });
 
     it('WEB-RECORDS: navigates to Health Records view', async function () {
-      await openApp(driver, TEST_SESSION);
       await clickByText(driver, 'button', 'Records');
       const text = await getBodyText(driver);
       expect(text).to.include('Health Records');
     });
 
     it('WEB-PROFILE-01: displays user and pet information on Profile page', async function () {
-      await openApp(driver, TEST_SESSION);
       await clickByText(driver, 'button', 'Profile');
       const text = await getBodyText(driver);
       expect(text).to.include('Personal Information');
@@ -181,16 +191,13 @@ describe('Selenium Suite 03 — Dashboard, Breeds (60+ checks), Care, Scanner, P
     });
 
     it('WEB-PROFILE-02: Edit button switches profile rows to editable inputs', async function () {
-      await openApp(driver, TEST_SESSION);
-      await clickByText(driver, 'button', 'Profile');
       await clickByText(driver, 'button', 'Edit');
       const inputs = await driver.findElements(By.css('input[type="text"]'));
       expect(inputs.length).to.be.greaterThan(3);
+      await clickByText(driver, 'button', 'Save');
     });
 
     it('WEB-LOGOUT: logging out returns directly to Welcome / Get Started page', async function () {
-      await openApp(driver, TEST_SESSION);
-      await clickByText(driver, 'button', 'Profile');
       await clickByText(driver, 'button', 'Log out');
       const confirmBtns = await driver.findElements(By.xpath('//button[normalize-space(.)="Log out"]'));
       await confirmBtns[confirmBtns.length - 1].click();
