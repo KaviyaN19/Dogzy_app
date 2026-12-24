@@ -5,8 +5,8 @@ DerivedData/
 xcuserdata/
 
 # CocoaPods
-frontend/Pods/
-frontend/Dogzy/Pods/
+ios/Pods/
+ios/Dogzy/Pods/
 
 # React / Vite
 web/node_modules/
