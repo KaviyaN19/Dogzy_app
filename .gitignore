@@ -15,3 +15,7 @@ web/dist/
 web/.vite/
 .env
 .env.local
+
+# Tests
+tests/node_modules/
+tests/reports/

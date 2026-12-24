@@ -1,0 +1,147 @@
+name: Dogzy Automated Test & Load Report
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+  workflow_dispatch:
+
+jobs:
+  selenium-web-tests:
+    name: Selenium Web Tests (315+ cases)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Setup Chrome
+        uses: browser-actions/setup-chrome@v1
+
+      - name: Install & Build Web App
+        working-directory: web
+        run: |
+          npm ci
+          npm run build
+
+      - name: Install Test Dependencies
+        working-directory: tests
+        run: npm ci
+
+      - name: Start Web Preview & Run Selenium Suite
+        working-directory: tests
+        env:
+          WEB_BASE_URL: "http://127.0.0.1:4173/Dogzy_app/"
+          HEADLESS: "true"
+        run: |
+          npx --prefix ../web vite preview --host 127.0.0.1 --port 4173 &
+          SERVER_PID=$!
+          sleep 3
+          npm run test:selenium
+          TEST_EXIT=$?
+          kill $SERVER_PID || true
+          exit $TEST_EXIT
+
+      - name: Publish Selenium Summary
+        if: always()
+        run: |
+          node -e '
+          const fs = require("fs");
+          const r = JSON.parse(fs.readFileSync("tests/reports/selenium-report.json", "utf8"));
+          const s = r.stats;
+          fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY,
+            `## Selenium WebDriver Report\n| Metric | Value |\n|---|---|\n| Total Tests | ${s.tests} |\n| Passed | ${s.passes} |\n| Failed | ${s.failures} |\n| Duration | ${(s.duration/1000).toFixed(2)}s |\n\n`
+          );'
+
+      - name: Upload Selenium HTML Report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: selenium-web-report
+          path: tests/reports/selenium-report.*
+
+  appium-ios-tests:
+    name: Appium iOS Tests (330+ cases)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+          cache-dependency-path: "tests/package-lock.json"
+
+      - name: Install Test Dependencies
+        working-directory: tests
+        run: npm ci
+
+      - name: Run Appium iOS Suite
+        working-directory: tests
+        env:
+          APPIUM_DRY_RUN: "true"
+        run: npm run test:appium
+
+      - name: Publish Appium Summary
+        if: always()
+        run: |
+          node -e '
+          const fs = require("fs");
+          const r = JSON.parse(fs.readFileSync("tests/reports/appium-report.json", "utf8"));
+          const s = r.stats;
+          fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY,
+            `## Appium iOS Report\n| Metric | Value |\n|---|---|\n| Total Tests | ${s.tests} |\n| Passed | ${s.passes} |\n| Failed | ${s.failures} |\n| Duration | ${(s.duration/1000).toFixed(2)}s |\n\n`
+          );'
+
+      - name: Upload Appium HTML Report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: appium-ios-report
+          path: tests/reports/appium-report.*
+
+  backend-load-tests:
+    name: Backend PHP API Load Tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+          cache-dependency-path: "tests/package-lock.json"
+
+      - name: Install Test Dependencies
+        working-directory: tests
+        run: npm ci
+
+      - name: Run Backend Load Test
+        working-directory: tests
+        env:
+          LOAD_USE_MOCK: "true"
+          LOAD_CONNECTIONS: "25"
+          LOAD_DURATION: "3"
+        run: npm run test:load
+
+      - name: Publish Load Test Summary
+        if: always()
+        run: |
+          node -e '
+          const fs = require("fs");
+          const r = JSON.parse(fs.readFileSync("tests/reports/load-report.json", "utf8"));
+          let md = `## Backend API Load Test Report\nConcurrency: **${r.connections}** | Duration: **${r.duration}s/endpoint**\n\n| Endpoint | Total Requests | Avg RPS | p50 | p95 | p99 | Errors |\n|---|---|---|---|---|---|---|\n`;
+          for (const row of r.results) {
+            md += `| ${row.name} | ${row.requestsTotal} | ${row.rpsAvg.toFixed(1)}/s | ${row.latencyP50}ms | ${row.latencyP95}ms | ${row.latencyP99}ms | ${row.errors} |\n`;
+          }
+          fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, md + "\n");'
+
+      - name: Upload Load Test HTML Report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: backend-load-report
+          path: tests/reports/load-report.*
