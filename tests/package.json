@@ -4,8 +4,8 @@
   "private": true,
   "description": "Automated Selenium (Web), Appium (iOS), and Load Testing (Backend) suite for Dogzy",
   "scripts": {
-    "test:selenium": "mocha \"selenium/**/*.test.js\" --timeout 30000 --reporter mochawesome --reporter-options reportDir=reports,reportFilename=selenium-report,json=true,html=true",
-    "test:appium": "mocha \"appium/**/*.test.js\" --timeout 45000 --reporter mochawesome --reporter-options reportDir=reports,reportFilename=appium-report,json=true,html=true",
+    "test:selenium": "mocha \"selenium/**/*.test.js\" --timeout 30000 --reporter mochawesome --reporter-options reportDir=reports,reportFilename=selenium-report,json=true,html=false",
+    "test:appium": "mocha \"appium/**/*.test.js\" --timeout 45000 --reporter mochawesome --reporter-options reportDir=reports,reportFilename=appium-report,json=true,html=false",
     "test:load": "node load/run-load-test.js",
     "report:excel": "node generate-excel-report.js"
   },
