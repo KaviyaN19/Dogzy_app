@@ -79,7 +79,7 @@ export function LoginPage({ onLoginSuccess, onGoSignUp, onGoForgot, onGoHome }) 
             }}
           >
             <img
-              src="/assets/Golden Retriever.jpeg"
+              src={`${import.meta.env.BASE_URL}assets/Golden Retriever.jpeg`}
               alt="Dogzy pet"
               style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center 30%' }}
             />
@@ -521,7 +521,7 @@ function AuthTopBar({ mode, onGoHome, onGoLogin, onGoSignUp }) {
           color: 'var(--text-primary)',
         }}
       >
-        <img src="/assets/Logo.png" alt="Dogzy" style={{ width: 30, height: 30, objectFit: 'contain' }} />
+        <img src={`${import.meta.env.BASE_URL}assets/Logo.png`} alt="Dogzy" style={{ width: 30, height: 30, objectFit: 'contain' }} />
         <span style={{ fontSize: 18, fontWeight: 800, letterSpacing: '-0.02em' }}>Dogzy</span>
       </button>
 

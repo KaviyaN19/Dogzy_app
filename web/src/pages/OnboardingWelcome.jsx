@@ -29,7 +29,7 @@ export function WelcomePage({ onGetStarted, onSignUp }) {
         }}
       >
         <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-          <img src="/assets/Logo.png" alt="Dogzy" style={{ width: 32, height: 32, objectFit: 'contain' }} />
+          <img src={`${import.meta.env.BASE_URL}assets/Logo.png`} alt="Dogzy" style={{ width: 32, height: 32, objectFit: 'contain' }} />
           <span style={{ fontSize: 19, fontWeight: 800, letterSpacing: '-0.02em' }}>Dogzy</span>
         </div>
 
@@ -183,7 +183,7 @@ export function WelcomePage({ onGetStarted, onSignUp }) {
             }}
           >
             <img
-              src="/assets/Background.png"
+              src={`${import.meta.env.BASE_URL}assets/Background.png`}
               alt="Dogzy companion"
               className="dog-peek-anim"
               style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center 72%' }}

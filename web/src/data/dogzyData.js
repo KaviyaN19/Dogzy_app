@@ -1,22 +1,22 @@
 export const DOG_BREEDS = [
-  { name: 'Labrador Retriever', image: '/assets/Labrador retriever.jpeg' },
-  { name: 'German Shepherd', image: '/assets/German shepherd.jpeg' },
-  { name: 'Golden Retriever', image: '/assets/Golden Retriever.jpeg' },
-  { name: 'Bulldog', image: '/assets/Bulldog.jpeg' },
-  { name: 'Poodle', image: '/assets/Poodle.jpeg' },
-  { name: 'Beagle', image: '/assets/Beagle.jpeg' },
-  { name: 'Rottweiler', image: '/assets/Rottweiler.jpeg' },
-  { name: 'Doberman Pinscher', image: '/assets/Doberman Pinscher.jpg' },
-  { name: 'Siberian Husky', image: '/assets/Siberian Husky.jpeg' },
-  { name: 'Pug', image: '/assets/Pug.jpeg' },
-  { name: 'Chihuahua', image: '/assets/Chihuahua.jpeg' },
-  { name: 'Boxer', image: '/assets/Boxer.jpeg' },
+  { name: 'Labrador Retriever', image: `${import.meta.env.BASE_URL}assets/Labrador retriever.jpeg` },
+  { name: 'German Shepherd', image: `${import.meta.env.BASE_URL}assets/German shepherd.jpeg` },
+  { name: 'Golden Retriever', image: `${import.meta.env.BASE_URL}assets/Golden Retriever.jpeg` },
+  { name: 'Bulldog', image: `${import.meta.env.BASE_URL}assets/Bulldog.jpeg` },
+  { name: 'Poodle', image: `${import.meta.env.BASE_URL}assets/Poodle.jpeg` },
+  { name: 'Beagle', image: `${import.meta.env.BASE_URL}assets/Beagle.jpeg` },
+  { name: 'Rottweiler', image: `${import.meta.env.BASE_URL}assets/Rottweiler.jpeg` },
+  { name: 'Doberman Pinscher', image: `${import.meta.env.BASE_URL}assets/Doberman Pinscher.jpg` },
+  { name: 'Siberian Husky', image: `${import.meta.env.BASE_URL}assets/Siberian Husky.jpeg` },
+  { name: 'Pug', image: `${import.meta.env.BASE_URL}assets/Pug.jpeg` },
+  { name: 'Chihuahua', image: `${import.meta.env.BASE_URL}assets/Chihuahua.jpeg` },
+  { name: 'Boxer', image: `${import.meta.env.BASE_URL}assets/Boxer.jpeg` },
 ];
 
 export const BREED_DETAILS = {
   'Golden Retriever': {
     name: 'Golden Retriever',
-    image: '/assets/Golden Retriever.jpeg',
+    image: `${import.meta.env.BASE_URL}assets/Golden Retriever.jpeg`,
     origin: 'Scotland',
     lifespan: '10–12 years',
     size: 'Large',
@@ -27,7 +27,7 @@ export const BREED_DETAILS = {
   },
   'Labrador Retriever': {
     name: 'Labrador Retriever',
-    image: '/assets/Labrador retriever.jpeg',
+    image: `${import.meta.env.BASE_URL}assets/Labrador retriever.jpeg`,
     origin: 'Canada',
     lifespan: '10–14 years',
     size: 'Large',
@@ -38,7 +38,7 @@ export const BREED_DETAILS = {
   },
   'German Shepherd': {
     name: 'German Shepherd',
-    image: '/assets/German shepherd.jpeg',
+    image: `${import.meta.env.BASE_URL}assets/German shepherd.jpeg`,
     origin: 'Germany',
     lifespan: '9–13 years',
     size: 'Large',
@@ -49,7 +49,7 @@ export const BREED_DETAILS = {
   },
   Bulldog: {
     name: 'Bulldog',
-    image: '/assets/Bulldog.jpeg',
+    image: `${import.meta.env.BASE_URL}assets/Bulldog.jpeg`,
     origin: 'England',
     lifespan: '8–10 years',
     size: 'Medium',
@@ -60,7 +60,7 @@ export const BREED_DETAILS = {
   },
   Poodle: {
     name: 'Poodle',
-    image: '/assets/Poodle.jpeg',
+    image: `${import.meta.env.BASE_URL}assets/Poodle.jpeg`,
     origin: 'Germany/France',
     lifespan: '12–15 years',
     size: 'Medium',
@@ -71,7 +71,7 @@ export const BREED_DETAILS = {
   },
   Beagle: {
     name: 'Beagle',
-    image: '/assets/Beagle.jpeg',
+    image: `${import.meta.env.BASE_URL}assets/Beagle.jpeg`,
     origin: 'England',
     lifespan: '12–15 years',
     size: 'Medium',
@@ -82,7 +82,7 @@ export const BREED_DETAILS = {
   },
   Rottweiler: {
     name: 'Rottweiler',
-    image: '/assets/Rottweiler.jpeg',
+    image: `${import.meta.env.BASE_URL}assets/Rottweiler.jpeg`,
     origin: 'Germany',
     lifespan: '8–10 years',
     size: 'Large',
@@ -93,7 +93,7 @@ export const BREED_DETAILS = {
   },
   'Doberman Pinscher': {
     name: 'Doberman Pinscher',
-    image: '/assets/Doberman Pinscher.jpg',
+    image: `${import.meta.env.BASE_URL}assets/Doberman Pinscher.jpg`,
     origin: 'Germany',
     lifespan: '10–13 years',
     size: 'Large',
@@ -104,7 +104,7 @@ export const BREED_DETAILS = {
   },
   'Siberian Husky': {
     name: 'Siberian Husky',
-    image: '/assets/Siberian Husky.jpeg',
+    image: `${import.meta.env.BASE_URL}assets/Siberian Husky.jpeg`,
     origin: 'Siberia',
     lifespan: '12–14 years',
     size: 'Medium–Large',
@@ -115,7 +115,7 @@ export const BREED_DETAILS = {
   },
   Pug: {
     name: 'Pug',
-    image: '/assets/Pug.jpeg',
+    image: `${import.meta.env.BASE_URL}assets/Pug.jpeg`,
     origin: 'China',
     lifespan: '12–15 years',
     size: 'Small',
@@ -126,7 +126,7 @@ export const BREED_DETAILS = {
   },
   Chihuahua: {
     name: 'Chihuahua',
-    image: '/assets/Chihuahua.jpeg',
+    image: `${import.meta.env.BASE_URL}assets/Chihuahua.jpeg`,
     origin: 'Mexico',
     lifespan: '14–16 years',
     size: 'Small',
@@ -137,7 +137,7 @@ export const BREED_DETAILS = {
   },
   Boxer: {
     name: 'Boxer',
-    image: '/assets/Boxer.jpeg',
+    image: `${import.meta.env.BASE_URL}assets/Boxer.jpeg`,
     origin: 'Germany',
     lifespan: '10–12 years',
     size: 'Large',
