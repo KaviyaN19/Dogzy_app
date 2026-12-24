@@ -4,12 +4,12 @@
 DerivedData/
 xcuserdata/
 
-# CocoaPods (optional: keep Podfile & Podfile.lock, ignore generated Pods)
-Pods/
-Dogzy/Pods/
+# CocoaPods
+frontend/Pods/
+frontend/Dogzy/Pods/
 
 # React / Vite
-dogzy-web/node_modules/
-dogzy-web/dist/
+web/node_modules/
+web/dist/
 .env
 .env.local
