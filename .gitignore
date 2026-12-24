@@ -1,5 +1,6 @@
 # macOS / Xcode
 .DS_Store
+**/.DS_Store
 *.xcuserstate
 DerivedData/
 xcuserdata/
@@ -11,5 +12,6 @@ ios/Dogzy/Pods/
 # React / Vite
 web/node_modules/
 web/dist/
+web/.vite/
 .env
 .env.local
