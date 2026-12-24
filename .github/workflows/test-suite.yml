@@ -37,7 +37,7 @@ jobs:
           WEB_BASE_URL: "http://127.0.0.1:4173/Dogzy_app/"
           HEADLESS: "true"
         run: |
-          npx --prefix ../web vite preview --host 127.0.0.1 --port 4173 &
+          (cd ../web && npx vite preview --host 127.0.0.1 --port 4173) &
           SERVER_PID=$!
           sleep 3
           npm run test:selenium

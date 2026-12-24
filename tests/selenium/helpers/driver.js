@@ -53,10 +53,12 @@ async function setReactInput(driver, element, value) {
 }
 
 async function clickByText(driver, tag, text) {
-  const xpath = `//${tag}[contains(normalize-space(.), "${text}")]`;
+  const xpath =
+    tag === 'div'
+      ? `//div[contains(normalize-space(.), "${text}") and not(.//div[contains(normalize-space(.), "${text}")])]`
+      : `//${tag}[contains(normalize-space(.), "${text}")]`;
   const el = await driver.wait(until.elementLocated(By.xpath(xpath)), 8000);
-  await driver.executeScript('arguments[0].scrollIntoView({block:"center"});', el);
-  await el.click();
+  await driver.executeScript('arguments[0].scrollIntoView({block:"center"}); arguments[0].click();', el);
   return el;
 }
 
