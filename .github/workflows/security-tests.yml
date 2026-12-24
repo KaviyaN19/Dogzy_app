@@ -1,0 +1,68 @@
+name: Dogzy Security & Vulnerability Report
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+  workflow_dispatch:
+
+jobs:
+  security-and-vulnerability-tests:
+    name: Security & Vulnerability Testing (300 cases)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install & Build Web App
+        working-directory: web
+        run: |
+          npm ci
+          npm run build
+
+      - name: Install Test Dependencies
+        working-directory: tests
+        run: npm ci
+
+      - name: Run 300 Security & Vulnerability Tests (Local Preview + Safe Mock API)
+        working-directory: tests
+        env:
+          WEB_LOAD_URL: "http://127.0.0.1:4173"
+        run: |
+          (cd ../web && npx vite preview --host 127.0.0.1 --port 4173) &
+          SERVER_PID=$!
+          sleep 3
+          npm run test:security
+          TEST_EXIT=$?
+          kill $SERVER_PID || true
+          exit $TEST_EXIT
+
+      - name: Generate Single Security Excel Report (.xlsx)
+        if: always()
+        working-directory: tests
+        run: npm run report:security-excel
+
+      - name: Publish Security Summary
+        if: always()
+        run: |
+          node -e '
+          const fs = require("fs");
+          const data = JSON.parse(fs.readFileSync("tests/reports/security-findings.json", "utf8"));
+          const f = data.findings || [];
+          const pass = f.filter(x => x.result === "PASS").length;
+          const finding = f.filter(x => x.result === "FINDING").length;
+          const doc = f.filter(x => x.result === "DOCUMENTED").length;
+          fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY,
+            `## Dogzy Security & Vulnerability Report\n| Metric | Count |\n|---|---|\n| Total Unique Security Test Cases | ${f.length} |\n| Passed Controls (PASS) | ${pass} |\n| Findings With Evidence (FINDING) | ${finding} |\n| Documented Manual Checks | ${doc} |\n\n`
+          );'
+
+      - name: Upload Security Excel Report Only (.xlsx)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: dogzy-security-report
+          path: tests/reports/Dogzy-Security-Report.xlsx
