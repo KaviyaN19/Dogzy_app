@@ -39,90 +39,165 @@ function extractMochaRows(report) {
   return rows;
 }
 
+function readXlsxSheetSafe(filename, sheetName) {
+  const fullPath = path.join(REPORTS_DIR, filename);
+  if (!fs.existsSync(fullPath)) return null;
+  const wb = XLSX.readFile(fullPath);
+  const ws = wb.Sheets[sheetName];
+  if (!ws) return null;
+  return XLSX.utils.sheet_to_json(ws);
+}
+
+function summarizeMochaRows(suiteLabel, rows, jsonStats) {
+  const total = jsonStats?.tests ?? rows.length;
+  const passed = jsonStats?.passes ?? rows.filter((r) => r.Status === 'PASSED').length;
+  const failed = jsonStats?.failures ?? rows.filter((r) => r.Status !== 'PASSED').length;
+  const passPct = total ? Number(((passed / total) * 100).toFixed(1)) : 0;
+  const durationSec = jsonStats
+    ? Number((jsonStats.duration / 1000).toFixed(2))
+    : Number((rows.reduce((sum, r) => sum + (Number(r['Duration (ms)']) || 0), 0) / 1000).toFixed(2));
+  return {
+    Suite: suiteLabel,
+    Total: total,
+    Passed: passed,
+    Failed: failed,
+    'Pass %': passPct,
+    'Duration (s)': durationSec,
+  };
+}
+
+function summarizeLoadRows(suiteLabel, rows, durationPerTarget = 2) {
+  const total = rows.length;
+  const passed = rows.filter((r) => r.Status === 'PASS' || r.Errors === 0).length;
+  const failed = total - passed;
+  return {
+    Suite: suiteLabel,
+    Total: total,
+    Passed: passed,
+    Failed: failed,
+    'Pass %': total ? Number(((passed / total) * 100).toFixed(1)) : 0,
+    'Duration (s)': durationPerTarget * total,
+  };
+}
+
+function getTypeArg() {
+  const idx = process.argv.indexOf('--type');
+  return idx !== -1 && process.argv[idx + 1] ? process.argv[idx + 1].toLowerCase() : 'all';
+}
+
 function main() {
   fs.mkdirSync(REPORTS_DIR, { recursive: true });
+  const reportType = getTypeArg();
 
-  const selenium = readJsonSafe('selenium-report.json');
-  const appium = readJsonSafe('appium-report.json');
-  const load = readJsonSafe('load-report.json');
+  const seleniumJson = readJsonSafe('selenium-report.json');
+  const appiumJson = readJsonSafe('appium-report.json');
+  const loadJson = readJsonSafe('load-report.json');
 
-  const webLoadResults = (load?.results || []).filter((r) => r.category === 'Website');
-  const apiLoadResults = (load?.results || []).filter((r) => r.category !== 'Website');
+  const seleniumRows = seleniumJson
+    ? extractMochaRows(seleniumJson)
+    : readXlsxSheetSafe('Dogzy-Selenium-Report.xlsx', 'Selenium Web Tests') || [];
+
+  const appiumRows = appiumJson
+    ? extractMochaRows(appiumJson)
+    : readXlsxSheetSafe('Dogzy-Appium-Report.xlsx', 'Appium iOS Tests') || [];
+
+  const loadRows = loadJson
+    ? (loadJson.results || []).map((r) => ({
+        Category: r.category || 'Backend API',
+        'Target / Endpoint': r.name,
+        'Total Requests': r.requestsTotal,
+        'Avg RPS (req/s)': Number(r.rpsAvg.toFixed(1)),
+        'p50 Latency (ms)': r.latencyP50,
+        'p95 Latency (ms)': r.latencyP95,
+        'p99 Latency (ms)': r.latencyP99,
+        Errors: r.errors,
+        Status: r.errors === 0 ? 'PASS' : 'FAIL',
+      }))
+    : readXlsxSheetSafe('Dogzy-Load-Report.xlsx', 'Load Tests') || [];
+
+  const webLoadRows = loadRows.filter((r) => r.Category === 'Website');
+  const apiLoadRows = loadRows.filter((r) => r.Category !== 'Website');
+
+  if (reportType === 'selenium') {
+    const wb = XLSX.utils.book_new();
+    XLSX.utils.book_append_sheet(
+      wb,
+      XLSX.utils.json_to_sheet([summarizeMochaRows('Selenium WebDriver (Web UI)', seleniumRows, seleniumJson?.stats)]),
+      'Summary'
+    );
+    XLSX.utils.book_append_sheet(
+      wb,
+      XLSX.utils.json_to_sheet(seleniumRows.length ? seleniumRows : [{ Note: 'No selenium-report.json found' }]),
+      'Selenium Web Tests'
+    );
+    const outPath = path.join(REPORTS_DIR, 'Dogzy-Selenium-Report.xlsx');
+    XLSX.writeFile(wb, outPath);
+    console.log(`Excel report generated: ${outPath} (${seleniumRows.length} tests)`);
+    return;
+  }
+
+  if (reportType === 'appium') {
+    const wb = XLSX.utils.book_new();
+    XLSX.utils.book_append_sheet(
+      wb,
+      XLSX.utils.json_to_sheet([summarizeMochaRows('Appium XCUITest (iOS App)', appiumRows, appiumJson?.stats)]),
+      'Summary'
+    );
+    XLSX.utils.book_append_sheet(
+      wb,
+      XLSX.utils.json_to_sheet(appiumRows.length ? appiumRows : [{ Note: 'No appium-report.json found' }]),
+      'Appium iOS Tests'
+    );
+    const outPath = path.join(REPORTS_DIR, 'Dogzy-Appium-Report.xlsx');
+    XLSX.writeFile(wb, outPath);
+    console.log(`Excel report generated: ${outPath} (${appiumRows.length} tests)`);
+    return;
+  }
+
+  if (reportType === 'load') {
+    const wb = XLSX.utils.book_new();
+    XLSX.utils.book_append_sheet(
+      wb,
+      XLSX.utils.json_to_sheet([
+        summarizeLoadRows('Website Load Test (React + Assets)', webLoadRows, loadJson?.duration || 2),
+        summarizeLoadRows('Backend PHP API Load Test', apiLoadRows, loadJson?.duration || 2),
+      ]),
+      'Summary'
+    );
+    XLSX.utils.book_append_sheet(
+      wb,
+      XLSX.utils.json_to_sheet(loadRows.length ? loadRows : [{ Note: 'No load-report.json found' }]),
+      'Load Tests'
+    );
+    const outPath = path.join(REPORTS_DIR, 'Dogzy-Load-Report.xlsx');
+    XLSX.writeFile(wb, outPath);
+    console.log(`Excel report generated: ${outPath} (${loadRows.length} targets)`);
+    return;
+  }
 
   const wb = XLSX.utils.book_new();
-
-  // 1. Summary Sheet
   const summaryRows = [
-    {
-      Suite: 'Selenium WebDriver (Web UI)',
-      Total: selenium?.stats?.tests ?? 0,
-      Passed: selenium?.stats?.passes ?? 0,
-      Failed: selenium?.stats?.failures ?? 0,
-      'Pass %': selenium?.stats?.passPercent ?? 0,
-      'Duration (s)': selenium?.stats ? Number((selenium.stats.duration / 1000).toFixed(2)) : 0,
-    },
-    {
-      Suite: 'Appium XCUITest (iOS App)',
-      Total: appium?.stats?.tests ?? 0,
-      Passed: appium?.stats?.passes ?? 0,
-      Failed: appium?.stats?.failures ?? 0,
-      'Pass %': appium?.stats?.passPercent ?? 0,
-      'Duration (s)': appium?.stats ? Number((appium.stats.duration / 1000).toFixed(2)) : 0,
-    },
-    {
-      Suite: 'Website Load Test (React + Assets)',
-      Total: webLoadResults.length,
-      Passed: webLoadResults.filter((r) => r.errors === 0).length,
-      Failed: webLoadResults.filter((r) => r.errors > 0).length,
-      'Pass %': webLoadResults.length
-        ? Number(((webLoadResults.filter((r) => r.errors === 0).length / webLoadResults.length) * 100).toFixed(1))
-        : 0,
-      'Duration (s)': load ? load.duration * webLoadResults.length : 0,
-    },
-    {
-      Suite: 'Backend PHP API Load Test',
-      Total: apiLoadResults.length,
-      Passed: apiLoadResults.filter((r) => r.errors === 0).length,
-      Failed: apiLoadResults.filter((r) => r.errors > 0).length,
-      'Pass %': apiLoadResults.length
-        ? Number(((apiLoadResults.filter((r) => r.errors === 0).length / apiLoadResults.length) * 100).toFixed(1))
-        : 0,
-      'Duration (s)': load ? load.duration * apiLoadResults.length : 0,
-    },
+    summarizeMochaRows('Selenium WebDriver (Web UI)', seleniumRows, seleniumJson?.stats),
+    summarizeMochaRows('Appium XCUITest (iOS App)', appiumRows, appiumJson?.stats),
+    summarizeLoadRows('Website Load Test (React + Assets)', webLoadRows, loadJson?.duration || 2),
+    summarizeLoadRows('Backend PHP API Load Test', apiLoadRows, loadJson?.duration || 2),
   ];
-  const wsSummary = XLSX.utils.json_to_sheet(summaryRows);
-  XLSX.utils.book_append_sheet(wb, wsSummary, 'Summary');
-
-  // 2. Selenium Sheet (All 311 Test Case Names)
-  const seleniumRows = extractMochaRows(selenium);
-  const wsSelenium = XLSX.utils.json_to_sheet(
-    seleniumRows.length ? seleniumRows : [{ Note: 'No selenium-report.json found' }]
+  XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(summaryRows), 'Summary');
+  XLSX.utils.book_append_sheet(
+    wb,
+    XLSX.utils.json_to_sheet(seleniumRows.length ? seleniumRows : [{ Note: 'No Selenium tests found' }]),
+    'Selenium Web Tests'
   );
-  XLSX.utils.book_append_sheet(wb, wsSelenium, 'Selenium Web Tests');
-
-  // 3. Appium Sheet (All 329 Test Case Names)
-  const appiumRows = extractMochaRows(appium);
-  const wsAppium = XLSX.utils.json_to_sheet(
-    appiumRows.length ? appiumRows : [{ Note: 'No appium-report.json found' }]
+  XLSX.utils.book_append_sheet(
+    wb,
+    XLSX.utils.json_to_sheet(appiumRows.length ? appiumRows : [{ Note: 'No Appium tests found' }]),
+    'Appium iOS Tests'
   );
-  XLSX.utils.book_append_sheet(wb, wsAppium, 'Appium iOS Tests');
-
-  // 4. Website & Backend Load Test Sheet
-  const loadRows = (load?.results || []).map((r) => ({
-    Category: r.category || 'Backend API',
-    'Target / Endpoint': r.name,
-    'Total Requests': r.requestsTotal,
-    'Avg RPS (req/s)': Number(r.rpsAvg.toFixed(1)),
-    'p50 Latency (ms)': r.latencyP50,
-    'p95 Latency (ms)': r.latencyP95,
-    'p99 Latency (ms)': r.latencyP99,
-    Errors: r.errors,
-    Status: r.errors === 0 ? 'PASS' : 'FAIL',
-  }));
-  const wsLoad = XLSX.utils.json_to_sheet(
-    loadRows.length ? loadRows : [{ Note: 'No load-report.json found' }]
+  XLSX.utils.book_append_sheet(
+    wb,
+    XLSX.utils.json_to_sheet(loadRows.length ? loadRows : [{ Note: 'No Load tests found' }]),
+    'Load Tests'
   );
-  XLSX.utils.book_append_sheet(wb, wsLoad, 'Load Tests');
 
   const outPath = path.join(REPORTS_DIR, 'Dogzy-Test-Report.xlsx');
   XLSX.writeFile(wb, outPath);

@@ -56,12 +56,17 @@ jobs:
             `## Selenium WebDriver Report\n| Metric | Value |\n|---|---|\n| Total Tests | ${s.tests} |\n| Passed | ${s.passes} |\n| Failed | ${s.failures} |\n| Duration | ${(s.duration/1000).toFixed(2)}s |\n\n`
           );'
 
-      - name: Upload Selenium HTML Report
+      - name: Generate Selenium Excel Report (.xlsx)
+        if: always()
+        working-directory: tests
+        run: node generate-excel-report.js --type selenium
+
+      - name: Upload Selenium Excel Report
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: selenium-web-report
-          path: tests/reports/selenium-report.*
+          path: tests/reports/Dogzy-Selenium-Report.xlsx
 
   appium-ios-tests:
     name: Appium iOS Tests (330+ cases)
@@ -96,12 +101,17 @@ jobs:
             `## Appium iOS Report\n| Metric | Value |\n|---|---|\n| Total Tests | ${s.tests} |\n| Passed | ${s.passes} |\n| Failed | ${s.failures} |\n| Duration | ${(s.duration/1000).toFixed(2)}s |\n\n`
           );'
 
-      - name: Upload Appium HTML Report
+      - name: Generate Appium Excel Report (.xlsx)
+        if: always()
+        working-directory: tests
+        run: node generate-excel-report.js --type appium
+
+      - name: Upload Appium Excel Report
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: appium-ios-report
-          path: tests/reports/appium-report.*
+          path: tests/reports/Dogzy-Appium-Report.xlsx
 
   backend-load-tests:
     name: Website & Backend Load Tests
@@ -151,12 +161,17 @@ jobs:
           }
           fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, md + "\n");'
 
-      - name: Upload Load Test HTML Report
+      - name: Generate Load Test Excel Report (.xlsx)
+        if: always()
+        working-directory: tests
+        run: node generate-excel-report.js --type load
+
+      - name: Upload Load Test Excel Report
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: backend-load-report
-          path: tests/reports/load-report.*
+          path: tests/reports/Dogzy-Load-Report.xlsx
 
   excel-report:
     name: Generate Unified Excel Report (.xlsx)
