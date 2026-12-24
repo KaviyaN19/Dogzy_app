@@ -1,0 +1,15 @@
+# macOS / Xcode
+.DS_Store
+*.xcuserstate
+DerivedData/
+xcuserdata/
+
+# CocoaPods (optional: keep Podfile & Podfile.lock, ignore generated Pods)
+Pods/
+Dogzy/Pods/
+
+# React / Vite
+dogzy-web/node_modules/
+dogzy-web/dist/
+.env
+.env.local

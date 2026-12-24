@@ -1,0 +1,639 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		0727B6DC93B15BBA3303A4DD /* Pods_Dogzy.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 88BC3A36A1AF94ADFF317357 /* Pods_Dogzy.framework */; };
+		B7034DEA2EDD853A002B653D /* DiseaseReportScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = B7034DE92EDD853A002B653D /* DiseaseReportScreen.swift */; };
+		B70BD1BA2EF9454A00FDA5A0 /* ImagePicker.swift in Sources */ = {isa = PBXBuildFile; fileRef = B70BD1B92EF9454A00FDA5A0 /* ImagePicker.swift */; };
+		B70BD1BB2EF945B000FDA5A0 /* dog_skin_model.tflite in Resources */ = {isa = PBXBuildFile; fileRef = B79864EB2EF8F872008089B9 /* dog_skin_model.tflite */; };
+		B70BD1BD2EF9460C00FDA5A0 /* UIImage+ML.swift in Sources */ = {isa = PBXBuildFile; fileRef = B70BD1BC2EF9460C00FDA5A0 /* UIImage+ML.swift */; };
+		B716F5DC2EE13F4F008EE9B2 /* ChooseBreedScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = B716F5DB2EE13F4F008EE9B2 /* ChooseBreedScreen.swift */; };
+		B716F5DE2EE14239008EE9B2 /* BreedDetailsScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = B716F5DD2EE14239008EE9B2 /* BreedDetailsScreen.swift */; };
+		B716F5EA2EE15A88008EE9B2 /* Profile.swift in Sources */ = {isa = PBXBuildFile; fileRef = B716F5E92EE15A88008EE9B2 /* Profile.swift */; };
+		B716F5EC2EE15E19008EE9B2 /* ForgotPassword.swift in Sources */ = {isa = PBXBuildFile; fileRef = B716F5EB2EE15E19008EE9B2 /* ForgotPassword.swift */; };
+		B721BC982EDADD5F002E1FA5 /* DogzyApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = B721BC972EDADD5F002E1FA5 /* DogzyApp.swift */; };
+		B721BC9C2EDADD61002E1FA5 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = B721BC9B2EDADD61002E1FA5 /* Assets.xcassets */; };
+		B721BC9F2EDADD61002E1FA5 /* Preview Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = B721BC9E2EDADD61002E1FA5 /* Preview Assets.xcassets */; };
+		B72669462EE970F90011677B /* Vaccinations.swift in Sources */ = {isa = PBXBuildFile; fileRef = B72669452EE970F90011677B /* Vaccinations.swift */; };
+		B72CB2FC2F03BB89006924B5 /* DietPlanModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = B72CB2FB2F03BB89006924B5 /* DietPlanModel.swift */; };
+		B72CB2FF2F03BDF4006924B5 /* DiseaseReportViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = B72CB2FE2F03BDF4006924B5 /* DiseaseReportViewModel.swift */; };
+		B72CB3022F03C501006924B5 /* SaveHealthRecordModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = B72CB3012F03C501006924B5 /* SaveHealthRecordModel.swift */; };
+		B72DF0692EE6CAD60052FB84 /* RootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B72DF0682EE6CAD60052FB84 /* RootView.swift */; };
+		B74D08872F0BCD0F0051D499 /* ImageValidator.swift in Sources */ = {isa = PBXBuildFile; fileRef = B74D08862F0BCD0F0051D499 /* ImageValidator.swift */; };
+		B754E4DF2EDAE66100770921 /* OnboardingScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = B754E4DE2EDAE66100770921 /* OnboardingScreen.swift */; };
+		B754E4E12EDAE81A00770921 /* WelcomeScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = B754E4E02EDAE81A00770921 /* WelcomeScreen.swift */; };
+		B754E4E32EDAF03300770921 /* LoginScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = B754E4E22EDAF03300770921 /* LoginScreen.swift */; };
+		B754E4E52EDAF1BB00770921 /* SignUp.swift in Sources */ = {isa = PBXBuildFile; fileRef = B754E4E42EDAF1BB00770921 /* SignUp.swift */; };
+		B765549A2EEA869B00216815 /* SaveHealthRecord.swift in Sources */ = {isa = PBXBuildFile; fileRef = B76554992EEA869B00216815 /* SaveHealthRecord.swift */; };
+		B7AA00012F0D000100000001 /* LiquidGlassTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = B7AA00022F0D000100000001 /* LiquidGlassTheme.swift */; };
+		B76A164A2EE41F9A00F2C090 /* Tabbar.swift in Sources */ = {isa = PBXBuildFile; fileRef = B76A16492EE41F9A00F2C090 /* Tabbar.swift */; };
+		B77EAB7E2F023DE8004324DF /* ServiceApi.swift in Sources */ = {isa = PBXBuildFile; fileRef = B77EAB7D2F023DE8004324DF /* ServiceApi.swift */; };
+		B77EAB802F023E15004324DF /* ApiHandler.swift in Sources */ = {isa = PBXBuildFile; fileRef = B77EAB7F2F023E15004324DF /* ApiHandler.swift */; };
+		B77EAB822F024793004324DF /* SignUpViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = B77EAB812F024793004324DF /* SignUpViewModel.swift */; };
+		B77EAB8B2F02730D004324DF /* ProfileViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = B77EAB8A2F02730D004324DF /* ProfileViewModel.swift */; };
+		B78BED2A2EF00969008AFB97 /* DeleteAccountView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B78BED292EF00969008AFB97 /* DeleteAccountView.swift */; };
+		B79864F72EF9015D008089B9 /* DogSkinClassifier.swift in Sources */ = {isa = PBXBuildFile; fileRef = B79864F62EF9015D008089B9 /* DogSkinClassifier.swift */; };
+		B79864F92EF90175008089B9 /* ImageExtensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = B79864F82EF90175008089B9 /* ImageExtensions.swift */; };
+		B79864FB2EF901C8008089B9 /* DiseaseData.swift in Sources */ = {isa = PBXBuildFile; fileRef = B79864FA2EF901C8008089B9 /* DiseaseData.swift */; };
+		B79864FF2EF902B6008089B9 /* DataExtensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = B79864FE2EF902B6008089B9 /* DataExtensions.swift */; };
+		B7A294B42EDD41AA00B24C43 /* Homescreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = B7A294B32EDD41AA00B24C43 /* Homescreen.swift */; };
+		B7A294B62EDD52C300B24C43 /* AIdiseaseUploadScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = B7A294B52EDD52C300B24C43 /* AIdiseaseUploadScreen.swift */; };
+		B7BC73712F0CB7BC00E356F3 /* MobileNetV2.mlmodel in Sources */ = {isa = PBXBuildFile; fileRef = B7BC73702F0CB7BC00E356F3 /* MobileNetV2.mlmodel */; };
+		B7C0199C2EFE377E009B1F4E /* UserSession.swift in Sources */ = {isa = PBXBuildFile; fileRef = B7C0199B2EFE377E009B1F4E /* UserSession.swift */; };
+		B7CE1CC22EFF9F61001F9D68 /* LoginModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = B7CE1CC12EFF9F61001F9D68 /* LoginModel.swift */; };
+		B7DBCF3C2EF941FD004F5BFF /* TensorFlowLite.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = B7DBCF3B2EF941FD004F5BFF /* TensorFlowLite.framework */; };
+		B7F1C9512EDD8D8500A7FA81 /* AIProcessing.swift in Sources */ = {isa = PBXBuildFile; fileRef = B7F1C9502EDD8D8500A7FA81 /* AIProcessing.swift */; };
+		B7F1C9552EDD962E00A7FA81 /* DietPlan.swift in Sources */ = {isa = PBXBuildFile; fileRef = B7F1C9542EDD962E00A7FA81 /* DietPlan.swift */; };
+		B7F5FB022EEAB02400F94E66 /* GroomingTip.swift in Sources */ = {isa = PBXBuildFile; fileRef = B7F5FB012EEAB02400F94E66 /* GroomingTip.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		5C74F8928417DEE2E4493494 /* Pods-Dogzy.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Dogzy.debug.xcconfig"; path = "Target Support Files/Pods-Dogzy/Pods-Dogzy.debug.xcconfig"; sourceTree = "<group>"; };
+		6A8E4ED8FDB9A21D9C5726B9 /* Pods-Dogzy.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Dogzy.debug.xcconfig"; path = "Target Support Files/Pods-Dogzy/Pods-Dogzy.debug.xcconfig"; sourceTree = "<group>"; };
+		88BC3A36A1AF94ADFF317357 /* Pods_Dogzy.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_Dogzy.framework; sourceTree = BUILT_PRODUCTS_DIR; };
+		B7034DE92EDD853A002B653D /* DiseaseReportScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DiseaseReportScreen.swift; sourceTree = "<group>"; };
+		B70BD1B72EF9432300FDA5A0 /* TensorFlowLiteC.xcframework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcframework; name = TensorFlowLiteC.xcframework; path = Pods/TensorFlowLiteC/Frameworks/TensorFlowLiteC.xcframework; sourceTree = "<group>"; };
+		B70BD1B92EF9454A00FDA5A0 /* ImagePicker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImagePicker.swift; sourceTree = "<group>"; };
+		B70BD1BC2EF9460C00FDA5A0 /* UIImage+ML.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "UIImage+ML.swift"; sourceTree = "<group>"; };
+		B716F5DB2EE13F4F008EE9B2 /* ChooseBreedScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChooseBreedScreen.swift; sourceTree = "<group>"; };
+		B716F5DD2EE14239008EE9B2 /* BreedDetailsScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BreedDetailsScreen.swift; sourceTree = "<group>"; };
+		B716F5E92EE15A88008EE9B2 /* Profile.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Profile.swift; sourceTree = "<group>"; };
+		B716F5EB2EE15E19008EE9B2 /* ForgotPassword.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ForgotPassword.swift; sourceTree = "<group>"; };
+		B721BC942EDADD5F002E1FA5 /* Dogzy.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Dogzy.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		B721BC972EDADD5F002E1FA5 /* DogzyApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DogzyApp.swift; sourceTree = "<group>"; };
+		B721BC9B2EDADD61002E1FA5 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		B721BC9E2EDADD61002E1FA5 /* Preview Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = "Preview Assets.xcassets"; sourceTree = "<group>"; };
+		B72669452EE970F90011677B /* Vaccinations.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Vaccinations.swift; sourceTree = "<group>"; };
+		B72CB2FB2F03BB89006924B5 /* DietPlanModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DietPlanModel.swift; sourceTree = "<group>"; };
+		B72CB2FE2F03BDF4006924B5 /* DiseaseReportViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DiseaseReportViewModel.swift; sourceTree = "<group>"; };
+		B72CB3012F03C501006924B5 /* SaveHealthRecordModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SaveHealthRecordModel.swift; sourceTree = "<group>"; };
+		B72DF0682EE6CAD60052FB84 /* RootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootView.swift; sourceTree = "<group>"; };
+		B74D08862F0BCD0F0051D499 /* ImageValidator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImageValidator.swift; sourceTree = "<group>"; };
+		B754E4DE2EDAE66100770921 /* OnboardingScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingScreen.swift; sourceTree = "<group>"; };
+		B754E4E02EDAE81A00770921 /* WelcomeScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WelcomeScreen.swift; sourceTree = "<group>"; };
+		B754E4E22EDAF03300770921 /* LoginScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LoginScreen.swift; sourceTree = "<group>"; };
+		B754E4E42EDAF1BB00770921 /* SignUp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SignUp.swift; sourceTree = "<group>"; };
+		B76554992EEA869B00216815 /* SaveHealthRecord.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SaveHealthRecord.swift; sourceTree = "<group>"; };
+		B7AA00022F0D000100000001 /* LiquidGlassTheme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LiquidGlassTheme.swift; sourceTree = "<group>"; };
+		B76A16492EE41F9A00F2C090 /* Tabbar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Tabbar.swift; sourceTree = "<group>"; };
+		B77EAB7D2F023DE8004324DF /* ServiceApi.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ServiceApi.swift; sourceTree = "<group>"; };
+		B77EAB7F2F023E15004324DF /* ApiHandler.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ApiHandler.swift; sourceTree = "<group>"; };
+		B77EAB812F024793004324DF /* SignUpViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SignUpViewModel.swift; sourceTree = "<group>"; };
+		B77EAB8A2F02730D004324DF /* ProfileViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileViewModel.swift; sourceTree = "<group>"; };
+		B78B8B1C98237401FC011B61 /* Pods-Dogzy.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Dogzy.release.xcconfig"; path = "Target Support Files/Pods-Dogzy/Pods-Dogzy.release.xcconfig"; sourceTree = "<group>"; };
+		B78BED292EF00969008AFB97 /* DeleteAccountView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DeleteAccountView.swift; sourceTree = "<group>"; };
+		B79864EB2EF8F872008089B9 /* dog_skin_model.tflite */ = {isa = PBXFileReference; lastKnownFileType = file; path = dog_skin_model.tflite; sourceTree = "<group>"; };
+		B79864F62EF9015D008089B9 /* DogSkinClassifier.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = DogSkinClassifier.swift; sourceTree = "<group>"; };
+		B79864F82EF90175008089B9 /* ImageExtensions.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = ImageExtensions.swift; sourceTree = "<group>"; };
+		B79864FA2EF901C8008089B9 /* DiseaseData.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = DiseaseData.swift; sourceTree = "<group>"; };
+		B79864FE2EF902B6008089B9 /* DataExtensions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DataExtensions.swift; sourceTree = "<group>"; };
+		B7A294B32EDD41AA00B24C43 /* Homescreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Homescreen.swift; sourceTree = "<group>"; };
+		B7A294B52EDD52C300B24C43 /* AIdiseaseUploadScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AIdiseaseUploadScreen.swift; sourceTree = "<group>"; };
+		B7BC73702F0CB7BC00E356F3 /* MobileNetV2.mlmodel */ = {isa = PBXFileReference; lastKnownFileType = file.mlmodel; path = MobileNetV2.mlmodel; sourceTree = "<group>"; };
+		B7C0199B2EFE377E009B1F4E /* UserSession.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UserSession.swift; sourceTree = "<group>"; };
+		B7CE1CC12EFF9F61001F9D68 /* LoginModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LoginModel.swift; sourceTree = "<group>"; };
+		B7DBCF3B2EF941FD004F5BFF /* TensorFlowLite.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; path = TensorFlowLite.framework; sourceTree = BUILT_PRODUCTS_DIR; };
+		B7F1C9502EDD8D8500A7FA81 /* AIProcessing.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AIProcessing.swift; sourceTree = "<group>"; };
+		B7F1C9542EDD962E00A7FA81 /* DietPlan.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DietPlan.swift; sourceTree = "<group>"; };
+		B7F5FB012EEAB02400F94E66 /* GroomingTip.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GroomingTip.swift; sourceTree = "<group>"; };
+		F0C90E88CAA3C9A48488DA76 /* Pods-Dogzy.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Dogzy.release.xcconfig"; path = "Target Support Files/Pods-Dogzy/Pods-Dogzy.release.xcconfig"; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		B721BC912EDADD5F002E1FA5 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				B7DBCF3C2EF941FD004F5BFF /* TensorFlowLite.framework in Frameworks */,
+				0727B6DC93B15BBA3303A4DD /* Pods_Dogzy.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		335CA36AEDFEF2E844B2A690 /* Pods */ = {
+			isa = PBXGroup;
+			children = (
+				6A8E4ED8FDB9A21D9C5726B9 /* Pods-Dogzy.debug.xcconfig */,
+				F0C90E88CAA3C9A48488DA76 /* Pods-Dogzy.release.xcconfig */,
+			);
+			path = Pods;
+			sourceTree = "<group>";
+		};
+		464D649BB9EF1E8AD29405ED /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				B70BD1B72EF9432300FDA5A0 /* TensorFlowLiteC.xcframework */,
+				B7DBCF3B2EF941FD004F5BFF /* TensorFlowLite.framework */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		629884708D8290A28FC74C33 /* Pods */ = {
+			isa = PBXGroup;
+			children = (
+				5C74F8928417DEE2E4493494 /* Pods-Dogzy.debug.xcconfig */,
+				B78B8B1C98237401FC011B61 /* Pods-Dogzy.release.xcconfig */,
+			);
+			path = Pods;
+			sourceTree = "<group>";
+		};
+		B721BC8B2EDADD5F002E1FA5 = {
+			isa = PBXGroup;
+			children = (
+				B7BC73702F0CB7BC00E356F3 /* MobileNetV2.mlmodel */,
+				B72CB2FD2F03BDC9006924B5 /* DiseaseReportScreen */,
+				B72CB2FA2F03BB61006924B5 /* DietPlan */,
+				B77EAB7D2F023DE8004324DF /* ServiceApi.swift */,
+				B77EAB7F2F023E15004324DF /* ApiHandler.swift */,
+				B72CB3002F03C4D8006924B5 /* SaveHealthRecord */,
+				B7CE1CC02EFF9EBF001F9D68 /* Login */,
+				B77EAB842F025C84004324DF /* SignUp */,
+				B79720332F037A3A0012BE30 /* homescreen */,
+				B77EAB892F0272D3004324DF /* Profile */,
+				B721BC962EDADD5F002E1FA5 /* Dogzy */,
+				B721BC952EDADD5F002E1FA5 /* Products */,
+				464D649BB9EF1E8AD29405ED /* Frameworks */,
+				629884708D8290A28FC74C33 /* Pods */,
+			);
+			sourceTree = "<group>";
+		};
+		B721BC952EDADD5F002E1FA5 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				B721BC942EDADD5F002E1FA5 /* Dogzy.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		B721BC962EDADD5F002E1FA5 /* Dogzy */ = {
+			isa = PBXGroup;
+			children = (
+				B721BC9D2EDADD61002E1FA5 /* Preview Content */,
+				B721BC9B2EDADD61002E1FA5 /* Assets.xcassets */,
+				B721BC972EDADD5F002E1FA5 /* DogzyApp.swift */,
+				B72DF0682EE6CAD60052FB84 /* RootView.swift */,
+				B754E4E02EDAE81A00770921 /* WelcomeScreen.swift */,
+				B754E4DE2EDAE66100770921 /* OnboardingScreen.swift */,
+				B716F5EB2EE15E19008EE9B2 /* ForgotPassword.swift */,
+				B76A16492EE41F9A00F2C090 /* Tabbar.swift */,
+				B7AA00022F0D000100000001 /* LiquidGlassTheme.swift */,
+				B78BED292EF00969008AFB97 /* DeleteAccountView.swift */,
+				B7A294B52EDD52C300B24C43 /* AIdiseaseUploadScreen.swift */,
+				B72669452EE970F90011677B /* Vaccinations.swift */,
+				B7F5FB012EEAB02400F94E66 /* GroomingTip.swift */,
+				B7C0199B2EFE377E009B1F4E /* UserSession.swift */,
+				B70BD1B92EF9454A00FDA5A0 /* ImagePicker.swift */,
+				B79864F82EF90175008089B9 /* ImageExtensions.swift */,
+				B74D08862F0BCD0F0051D499 /* ImageValidator.swift */,
+				B79864FA2EF901C8008089B9 /* DiseaseData.swift */,
+				B79864F62EF9015D008089B9 /* DogSkinClassifier.swift */,
+				B79864FE2EF902B6008089B9 /* DataExtensions.swift */,
+				B70BD1BC2EF9460C00FDA5A0 /* UIImage+ML.swift */,
+				B716F5DB2EE13F4F008EE9B2 /* ChooseBreedScreen.swift */,
+				B716F5DD2EE14239008EE9B2 /* BreedDetailsScreen.swift */,
+				88BC3A36A1AF94ADFF317357 /* Pods_Dogzy.framework */,
+				335CA36AEDFEF2E844B2A690 /* Pods */,
+				B79864EB2EF8F872008089B9 /* dog_skin_model.tflite */,
+			);
+			path = Dogzy;
+			sourceTree = "<group>";
+		};
+		B721BC9D2EDADD61002E1FA5 /* Preview Content */ = {
+			isa = PBXGroup;
+			children = (
+				B721BC9E2EDADD61002E1FA5 /* Preview Assets.xcassets */,
+			);
+			path = "Preview Content";
+			sourceTree = "<group>";
+		};
+		B72CB2FA2F03BB61006924B5 /* DietPlan */ = {
+			isa = PBXGroup;
+			children = (
+				B7F1C9542EDD962E00A7FA81 /* DietPlan.swift */,
+				B72CB2FB2F03BB89006924B5 /* DietPlanModel.swift */,
+			);
+			path = DietPlan;
+			sourceTree = "<group>";
+		};
+		B72CB2FD2F03BDC9006924B5 /* DiseaseReportScreen */ = {
+			isa = PBXGroup;
+			children = (
+				B7034DE92EDD853A002B653D /* DiseaseReportScreen.swift */,
+				B72CB2FE2F03BDF4006924B5 /* DiseaseReportViewModel.swift */,
+			);
+			path = DiseaseReportScreen;
+			sourceTree = "<group>";
+		};
+		B72CB3002F03C4D8006924B5 /* SaveHealthRecord */ = {
+			isa = PBXGroup;
+			children = (
+				B7F1C9502EDD8D8500A7FA81 /* AIProcessing.swift */,
+				B76554992EEA869B00216815 /* SaveHealthRecord.swift */,
+				B72CB3012F03C501006924B5 /* SaveHealthRecordModel.swift */,
+			);
+			path = SaveHealthRecord;
+			sourceTree = "<group>";
+		};
+		B77EAB842F025C84004324DF /* SignUp */ = {
+			isa = PBXGroup;
+			children = (
+				B754E4E42EDAF1BB00770921 /* SignUp.swift */,
+				B77EAB812F024793004324DF /* SignUpViewModel.swift */,
+			);
+			path = SignUp;
+			sourceTree = "<group>";
+		};
+		B77EAB892F0272D3004324DF /* Profile */ = {
+			isa = PBXGroup;
+			children = (
+				B716F5E92EE15A88008EE9B2 /* Profile.swift */,
+				B77EAB8A2F02730D004324DF /* ProfileViewModel.swift */,
+			);
+			path = Profile;
+			sourceTree = "<group>";
+		};
+		B79720332F037A3A0012BE30 /* homescreen */ = {
+			isa = PBXGroup;
+			children = (
+				B7A294B32EDD41AA00B24C43 /* Homescreen.swift */,
+			);
+			path = homescreen;
+			sourceTree = "<group>";
+		};
+		B7CE1CC02EFF9EBF001F9D68 /* Login */ = {
+			isa = PBXGroup;
+			children = (
+				B754E4E22EDAF03300770921 /* LoginScreen.swift */,
+				B7CE1CC12EFF9F61001F9D68 /* LoginModel.swift */,
+			);
+			name = Login;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		B721BC932EDADD5F002E1FA5 /* Dogzy */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = B721BCA22EDADD61002E1FA5 /* Build configuration list for PBXNativeTarget "Dogzy" */;
+			buildPhases = (
+				ADB6520F8CE843782B72177F /* [CP] Check Pods Manifest.lock */,
+				B721BC902EDADD5F002E1FA5 /* Sources */,
+				B721BC912EDADD5F002E1FA5 /* Frameworks */,
+				B721BC922EDADD5F002E1FA5 /* Resources */,
+				00A6F59FCD443C58E867B7B0 /* [CP] Copy Pods Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = Dogzy;
+			productName = Dogzy;
+			productReference = B721BC942EDADD5F002E1FA5 /* Dogzy.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		B721BC8C2EDADD5F002E1FA5 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1540;
+				LastUpgradeCheck = 1540;
+				TargetAttributes = {
+					B721BC932EDADD5F002E1FA5 = {
+						CreatedOnToolsVersion = 15.4;
+					};
+				};
+			};
+			buildConfigurationList = B721BC8F2EDADD5F002E1FA5 /* Build configuration list for PBXProject "Dogzy" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = B721BC8B2EDADD5F002E1FA5;
+			productRefGroup = B721BC952EDADD5F002E1FA5 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				B721BC932EDADD5F002E1FA5 /* Dogzy */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		B721BC922EDADD5F002E1FA5 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				B70BD1BB2EF945B000FDA5A0 /* dog_skin_model.tflite in Resources */,
+				B721BC9F2EDADD61002E1FA5 /* Preview Assets.xcassets in Resources */,
+				B721BC9C2EDADD61002E1FA5 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXShellScriptBuildPhase section */
+		00A6F59FCD443C58E867B7B0 /* [CP] Copy Pods Resources */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+				"${PODS_ROOT}/Target Support Files/Pods-Dogzy/Pods-Dogzy-resources-${CONFIGURATION}-input-files.xcfilelist",
+			);
+			name = "[CP] Copy Pods Resources";
+			outputFileListPaths = (
+				"${PODS_ROOT}/Target Support Files/Pods-Dogzy/Pods-Dogzy-resources-${CONFIGURATION}-output-files.xcfilelist",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-Dogzy/Pods-Dogzy-resources.sh\"\n";
+			showEnvVarsInLog = 0;
+		};
+		ADB6520F8CE843782B72177F /* [CP] Check Pods Manifest.lock */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+				"${PODS_PODFILE_DIR_PATH}/Podfile.lock",
+				"${PODS_ROOT}/Manifest.lock",
+			);
+			name = "[CP] Check Pods Manifest.lock";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+				"$(DERIVED_FILE_DIR)/Pods-Dogzy-checkManifestLockResult.txt",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "diff \"${PODS_PODFILE_DIR_PATH}/Podfile.lock\" \"${PODS_ROOT}/Manifest.lock\" > /dev/null\nif [ $? != 0 ] ; then\n    # print error to STDERR\n    echo \"error: The sandbox is not in sync with the Podfile.lock. Run 'pod install' or update your CocoaPods installation.\" >&2\n    exit 1\nfi\n# This output is used by Xcode 'outputs' to avoid re-running this script phase.\necho \"SUCCESS\" > \"${SCRIPT_OUTPUT_FILE_0}\"\n";
+			showEnvVarsInLog = 0;
+		};
+/* End PBXShellScriptBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		B721BC902EDADD5F002E1FA5 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				B76A164A2EE41F9A00F2C090 /* Tabbar.swift in Sources */,
+				B7AA00012F0D000100000001 /* LiquidGlassTheme.swift in Sources */,
+				B7BC73712F0CB7BC00E356F3 /* MobileNetV2.mlmodel in Sources */,
+				B7CE1CC22EFF9F61001F9D68 /* LoginModel.swift in Sources */,
+				B70BD1BD2EF9460C00FDA5A0 /* UIImage+ML.swift in Sources */,
+				B79864FB2EF901C8008089B9 /* DiseaseData.swift in Sources */,
+				B7F1C9552EDD962E00A7FA81 /* DietPlan.swift in Sources */,
+				B754E4E52EDAF1BB00770921 /* SignUp.swift in Sources */,
+				B79864F92EF90175008089B9 /* ImageExtensions.swift in Sources */,
+				B77EAB802F023E15004324DF /* ApiHandler.swift in Sources */,
+				B77EAB822F024793004324DF /* SignUpViewModel.swift in Sources */,
+				B77EAB7E2F023DE8004324DF /* ServiceApi.swift in Sources */,
+				B721BC982EDADD5F002E1FA5 /* DogzyApp.swift in Sources */,
+				B7A294B62EDD52C300B24C43 /* AIdiseaseUploadScreen.swift in Sources */,
+				B765549A2EEA869B00216815 /* SaveHealthRecord.swift in Sources */,
+				B7F1C9512EDD8D8500A7FA81 /* AIProcessing.swift in Sources */,
+				B77EAB8B2F02730D004324DF /* ProfileViewModel.swift in Sources */,
+				B754E4E12EDAE81A00770921 /* WelcomeScreen.swift in Sources */,
+				B754E4DF2EDAE66100770921 /* OnboardingScreen.swift in Sources */,
+				B754E4E32EDAF03300770921 /* LoginScreen.swift in Sources */,
+				B72669462EE970F90011677B /* Vaccinations.swift in Sources */,
+				B79864F72EF9015D008089B9 /* DogSkinClassifier.swift in Sources */,
+				B70BD1BA2EF9454A00FDA5A0 /* ImagePicker.swift in Sources */,
+				B72CB2FF2F03BDF4006924B5 /* DiseaseReportViewModel.swift in Sources */,
+				B72DF0692EE6CAD60052FB84 /* RootView.swift in Sources */,
+				B78BED2A2EF00969008AFB97 /* DeleteAccountView.swift in Sources */,
+				B7C0199C2EFE377E009B1F4E /* UserSession.swift in Sources */,
+				B72CB2FC2F03BB89006924B5 /* DietPlanModel.swift in Sources */,
+				B716F5DC2EE13F4F008EE9B2 /* ChooseBreedScreen.swift in Sources */,
+				B716F5DE2EE14239008EE9B2 /* BreedDetailsScreen.swift in Sources */,
+				B74D08872F0BCD0F0051D499 /* ImageValidator.swift in Sources */,
+				B72CB3022F03C501006924B5 /* SaveHealthRecordModel.swift in Sources */,
+				B7A294B42EDD41AA00B24C43 /* Homescreen.swift in Sources */,
+				B716F5EA2EE15A88008EE9B2 /* Profile.swift in Sources */,
+				B7F5FB022EEAB02400F94E66 /* GroomingTip.swift in Sources */,
+				B79864FF2EF902B6008089B9 /* DataExtensions.swift in Sources */,
+				B7034DEA2EDD853A002B653D /* DiseaseReportScreen.swift in Sources */,
+				B716F5EC2EE15E19008EE9B2 /* ForgotPassword.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		B721BCA02EDADD61002E1FA5 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.5;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		B721BCA12EDADD61002E1FA5 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.5;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		B721BCA32EDADD61002E1FA5 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 6A8E4ED8FDB9A21D9C5726B9 /* Pods-Dogzy.debug.xcconfig */;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_ASSET_PATHS = "\"Dogzy/Preview Content\"";
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.simats.Dogzy;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		B721BCA42EDADD61002E1FA5 /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = F0C90E88CAA3C9A48488DA76 /* Pods-Dogzy.release.xcconfig */;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_ASSET_PATHS = "\"Dogzy/Preview Content\"";
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.simats.Dogzy;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		B721BC8F2EDADD5F002E1FA5 /* Build configuration list for PBXProject "Dogzy" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				B721BCA02EDADD61002E1FA5 /* Debug */,
+				B721BCA12EDADD61002E1FA5 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		B721BCA22EDADD61002E1FA5 /* Build configuration list for PBXNativeTarget "Dogzy" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				B721BCA32EDADD61002E1FA5 /* Debug */,
+				B721BCA42EDADD61002E1FA5 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = B721BC8C2EDADD5F002E1FA5 /* Project object */;
+}
